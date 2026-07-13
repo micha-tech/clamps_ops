@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -53,27 +52,25 @@ export function MobileNav() {
             type="button"
           />
           <div className="absolute inset-y-0 left-0 flex h-dvh w-[min(88vw,340px)] flex-col overflow-hidden bg-sidebar text-sidebar-foreground shadow-2xl">
-            <div className="flex min-h-16 items-center gap-3 border-b border-white/10 px-4 pr-14">
+            <div className="flex min-h-16 items-center gap-3 border-b px-4 pr-14">
               <Link className="flex min-w-0 items-center gap-3" href="/dashboard" onClick={closeNav}>
-                <Image
-                  alt="Clamps Engineering logo mark"
-                  className="h-10 w-10 shrink-0 rounded-md bg-white/95 p-1"
-                  height={40}
-                  priority
-                  src="/clamps-logo-mark.png"
-                  width={40}
-                />
+                <span
+                  aria-hidden
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border bg-card text-sm font-semibold text-primary"
+                >
+                  CO
+                </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold leading-5">Clamps Ops</p>
-                  <p className="truncate text-xs leading-5 text-sidebar-muted">
-                    Engineering Operations
+                  <p className="truncate text-xs leading-5 text-muted-foreground">
+                    Management Console
                   </p>
                 </div>
               </Link>
             </div>
             <Button
               aria-label="Close navigation"
-              className="absolute right-3 top-3 bg-white/10 text-sidebar-foreground hover:bg-white/20"
+              className="absolute right-3 top-3 text-sidebar-foreground hover:bg-secondary"
               onClick={closeNav}
               size="icon"
               type="button"
@@ -97,8 +94,8 @@ export function MobileNav() {
                       <li key={group.title}>
                         <Link
                           className={cn(
-                            "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium text-sidebar-muted hover:bg-white/10 hover:text-sidebar-foreground",
-                            isGroupActive && "bg-white/10 text-sidebar-foreground",
+                            "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium text-sidebar-muted hover:bg-secondary hover:text-sidebar-foreground",
+                            isGroupActive && "bg-secondary text-sidebar-foreground",
                           )}
                           href={group.href}
                           onClick={closeNav}
@@ -117,8 +114,8 @@ export function MobileNav() {
                       <button
                         aria-expanded={isExpanded}
                         className={cn(
-                          "flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-semibold text-sidebar-muted hover:bg-white/10 hover:text-sidebar-foreground",
-                          isGroupActive && "bg-white/10 text-sidebar-foreground",
+                          "flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-semibold text-sidebar-muted hover:bg-secondary hover:text-sidebar-foreground",
+                          isGroupActive && "bg-secondary text-sidebar-foreground",
                         )}
                         onClick={() =>
                           setExpandedGroup(isExpanded ? undefined : group.title)
@@ -129,14 +126,14 @@ export function MobileNav() {
                         <span className="min-w-0 flex-1 truncate">{group.title}</span>
                         <ChevronDown
                           className={cn(
-                            "h-4 w-4 shrink-0 text-sidebar-muted transition-transform",
+                            "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
                             isExpanded && "rotate-180",
                           )}
                           aria-hidden
                         />
                       </button>
                       {isExpanded ? (
-                        <ul className="ml-5 mt-1 space-y-1 border-l border-white/10 pl-3">
+                        <ul className="ml-5 mt-1 space-y-1 border-l pl-3">
                           {group.items?.map((item) => {
                             const isActive =
                               pathname === item.href ||
@@ -146,8 +143,8 @@ export function MobileNav() {
                               <li key={item.href}>
                                 <Link
                                   className={cn(
-                                    "block rounded-md px-3 py-2 text-sm leading-5 text-sidebar-muted hover:bg-white/10 hover:text-sidebar-foreground",
-                                    isActive && "bg-white/10 text-sidebar-foreground",
+                                    "block rounded-md px-3 py-2 text-sm leading-5 text-sidebar-muted hover:bg-secondary hover:text-sidebar-foreground",
+                                    isActive && "bg-secondary text-sidebar-foreground",
                                   )}
                                   href={item.href}
                                   onClick={closeNav}
@@ -165,10 +162,10 @@ export function MobileNav() {
               </ul>
             </nav>
 
-            <div className="border-t border-white/10 px-4 py-3">
-              <div className="rounded-md bg-white/10 px-3 py-2">
+            <div className="border-t px-4 py-3">
+              <div className="rounded-md border bg-card px-3 py-2">
                 <p className="truncate text-sm font-semibold">System Administrator</p>
-                <p className="mt-0.5 truncate text-xs text-sidebar-muted">
+                <p className="mt-0.5 truncate text-xs text-muted-foreground">
                   Management
                 </p>
               </div>

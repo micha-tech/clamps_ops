@@ -1,10 +1,12 @@
-import Image from "next/image";
+import Link from "next/link";
 import {
-  ArrowRight,
   ClipboardCheck,
+  Database,
+  FileText,
+  Gauge,
+  Package,
   PackageCheck,
-  RadioTower,
-  ShieldCheck,
+  Settings,
 } from "lucide-react";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { MetricCard } from "@/components/shared/metric-card";
@@ -12,15 +14,43 @@ import { prisma } from "@/server/database/prisma";
 
 export const dynamic = "force-dynamic";
 
-const workflow = [
-  "Lead",
-  "Opportunity",
-  "Costing",
-  "Quotation",
-  "Approval",
-  "Project",
-  "Invoice",
-  "Payment",
+const controlPanels = [
+  {
+    description: "Requests awaiting review",
+    href: "/operations/material-requests",
+    icon: ClipboardCheck,
+    label: "Approvals",
+  },
+  {
+    description: "Open delivery records",
+    href: "/operations/projects",
+    icon: Gauge,
+    label: "Projects",
+  },
+  {
+    description: "Customer billing status",
+    href: "/finance/invoices",
+    icon: FileText,
+    label: "Invoices",
+  },
+  {
+    description: "Stock and reorder checks",
+    href: "/operations/inventory",
+    icon: Package,
+    label: "Inventory",
+  },
+  {
+    description: "Executive reporting",
+    href: "/reports",
+    icon: Database,
+    label: "Reports",
+  },
+  {
+    description: "System configuration",
+    href: "/administration",
+    icon: Settings,
+    label: "Administration",
+  },
 ];
 
 function formatCurrency(value: unknown) {
@@ -94,81 +124,40 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-md border bg-sidebar text-sidebar-foreground shadow-xl shadow-[#14393f]/10">
-        <Image
-          alt=""
-          className="absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-20 lg:block"
-          fill
-          sizes="50vw"
-          src="/engineering-leadership-team-wide.png"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,57,63,0.98)_0%,rgba(20,57,63,0.86)_58%,rgba(20,57,63,0.38)_100%)]" />
-        <div className="relative grid gap-0 lg:grid-cols-[1fr_340px]">
-          <div className="p-6 md:p-8">
-            <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-muted-foreground">
-              <span className="text-sidebar-muted">Clamps Ops</span>
-              <ArrowRight className="h-4 w-4" aria-hidden />
-              <span className="text-sidebar-muted">Dashboard</span>
-            </div>
-
-            <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-start">
-              <Image
-                className="h-16 w-16 shrink-0 rounded-md border border-white/30 bg-white p-2"
-                src="/clamps-logo-mark.png"
-                alt="Clamps Engineering logo mark"
-                width={64}
-                height={64}
-                priority
-              />
-              <div className="max-w-4xl">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-sidebar-muted">
-                    <RadioTower className="h-3.5 w-3.5 text-accent" aria-hidden />
-                    Live operations view
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-sidebar-muted">
-                    <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden />
-                    Production database
-                  </span>
-                </div>
-                <h1 className="mt-4 text-3xl font-bold tracking-normal text-sidebar-foreground md:text-4xl">
-                  Executive Dashboard
-                </h1>
-                <p className="mt-3 max-w-3xl text-base leading-7 text-sidebar-muted">
-                  Daily operating view for sales, projects, procurement,
-                  inventory, finance, and employee accountability.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <aside className="border-t border-white/10 bg-white/10 p-6 backdrop-blur lg:border-l lg:border-t-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sidebar-muted">
-              Snapshot
+      <section className="rounded-md border bg-card p-5 shadow-sm shadow-slate-200/40 md:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Clamps Ops / Management
             </p>
-            <dl className="mt-5 grid grid-cols-2 gap-4">
-              <div>
-                <dt className="text-xs font-medium text-sidebar-muted">
-                  Active projects
-                </dt>
-                <dd className="mt-2 text-2xl font-bold">{activeProjects}</dd>
-              </div>
-              <div>
-                <dt className="text-xs font-medium text-sidebar-muted">
-                  Pending approvals
-                </dt>
-                <dd className="mt-2 text-2xl font-bold">{pendingApprovals}</dd>
-              </div>
-              <div className="col-span-2 border-t border-white/10 pt-4">
-                <dt className="text-xs font-medium text-sidebar-muted">
-                  Refreshed
-                </dt>
-                <dd className="mt-2 text-sm font-semibold">
-                  {formatDate(new Date())}
-                </dd>
-              </div>
-            </dl>
-          </aside>
+            <h1 className="mt-2 text-2xl font-semibold tracking-normal text-foreground md:text-3xl">
+              Administration Dashboard
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground md:text-base">
+              Daily control view for commercial pipeline, delivery, purchasing,
+              inventory, finance, and employee accountability.
+            </p>
+          </div>
+          <dl className="grid min-w-full grid-cols-2 gap-3 rounded-md border bg-background p-4 sm:min-w-[430px]">
+            <div>
+              <dt className="text-xs font-medium text-muted-foreground">
+                Active projects
+              </dt>
+              <dd className="mt-1 text-2xl font-semibold">{activeProjects}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-medium text-muted-foreground">
+                Pending approvals
+              </dt>
+              <dd className="mt-1 text-2xl font-semibold">{pendingApprovals}</dd>
+            </div>
+            <div className="col-span-2 border-t pt-3">
+              <dt className="text-xs font-medium text-muted-foreground">
+                Data refreshed
+              </dt>
+              <dd className="mt-1 text-sm font-semibold">{formatDate(new Date())}</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -198,32 +187,7 @@ export default async function DashboardPage() {
         />
       </section>
 
-      <section className="mt-6 grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
-        <article className="rounded-lg border bg-card p-5 shadow-sm shadow-slate-200/60">
-          <div>
-            <h2 className="text-xl font-semibold">Operating Workflow</h2>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              Major records stay connected from first contact through support.
-            </p>
-          </div>
-          <ol className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {workflow.map((item, index) => (
-              <li
-                className="min-h-28 rounded-lg border bg-background p-4"
-                key={item}
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/10 text-sm font-bold text-accent">
-                  {index + 1}
-                </span>
-                <p className="mt-4 text-sm font-semibold">{item}</p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Step {index + 1}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </article>
-
+      <section className="mt-6 grid gap-6 xl:grid-cols-[1fr_1fr]">
         <article className="rounded-lg border bg-card p-5 shadow-sm shadow-slate-200/60">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
@@ -268,6 +232,40 @@ export default async function DashboardPage() {
                 </div>
               ))
             )}
+          </div>
+        </article>
+
+        <article className="rounded-lg border bg-card p-5 shadow-sm shadow-slate-200/60">
+          <div>
+            <h2 className="text-xl font-semibold">Management Controls</h2>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              Direct access to the operating areas that need supervision.
+            </p>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {controlPanels.map((panel) => {
+              const Icon = panel.icon;
+
+              return (
+                <Link
+                  className="group flex min-h-20 items-start gap-3 rounded-md border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-secondary"
+                  href={panel.href}
+                  key={panel.href}
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border bg-card text-primary">
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold leading-5 group-hover:text-primary">
+                      {panel.label}
+                    </span>
+                    <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                      {panel.description}
+                    </span>
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </article>
       </section>

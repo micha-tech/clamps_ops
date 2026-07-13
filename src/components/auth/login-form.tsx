@@ -51,12 +51,12 @@ export function LoginForm() {
   return (
     <form className="mt-8 space-y-5" onSubmit={onSubmit}>
       <label className="block">
-        <span className="text-sm font-semibold">Work email</span>
-        <span className="mt-2 flex h-12 items-center gap-3 rounded-md border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
-          <Mail className="h-4 w-4 text-muted-foreground" aria-hidden />
+        <span className="text-sm font-bold text-foreground">Work email</span>
+        <span className="mt-2.5 flex h-13 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 transition-all focus-within:border-primary/60 focus-within:bg-white focus-within:ring-4 focus-within:ring-primary/[0.07]">
+          <Mail className="h-4 w-4 text-primary/70" aria-hidden />
           <input
             autoComplete="email"
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/75"
             name="email"
             placeholder="name@clampsengineering.com"
             required
@@ -65,9 +65,9 @@ export function LoginForm() {
         </span>
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">Password</span>
-        <span className="mt-2 flex h-12 items-center gap-3 rounded-md border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
-          <LockKeyhole className="h-4 w-4 text-muted-foreground" aria-hidden />
+        <span className="text-sm font-bold text-foreground">Password</span>
+        <span className="mt-2.5 flex h-13 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 transition-all focus-within:border-primary/60 focus-within:bg-white focus-within:ring-4 focus-within:ring-primary/[0.07]">
+          <LockKeyhole className="h-4 w-4 text-primary/70" aria-hidden />
           <input
             autoComplete="current-password"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none"
@@ -77,7 +77,11 @@ export function LoginForm() {
           />
         </span>
       </label>
-      <Button className="h-12 w-full text-base" disabled={pending} type="submit">
+      <Button
+        className="h-13 w-full rounded-xl text-sm font-bold shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/20"
+        disabled={pending}
+        type="submit"
+      >
         {pending ? (
           <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />
         ) : (

@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f7f4;
-  --foreground: #1c2b2f;
-  --card: #fffefa;
-  --card-foreground: #1c2b2f;
+  --background: #f6f7f8;
+  --foreground: #17202a;
+  --card: #ffffff;
+  --card-foreground: #17202a;
   --popover: #ffffff;
-  --popover-foreground: #1c2b2f;
-  --primary: #16666d;
+  --popover-foreground: #17202a;
+  --primary: #24536b;
   --primary-foreground: #ffffff;
-  --secondary: #eaf1ed;
-  --secondary-foreground: #27494d;
-  --muted: #edf2ee;
-  --muted-foreground: #66746f;
-  --accent: #e86f3d;
+  --secondary: #eef2f5;
+  --secondary-foreground: #22313c;
+  --muted: #edf0f2;
+  --muted-foreground: #63717b;
+  --accent: #b5522f;
   --accent-foreground: #ffffff;
-  --success: #2f8f67;
-  --warning: #b47a22;
+  --success: #2e7d55;
+  --warning: #9a6a1e;
   --destructive: #b42318;
-  --border: #d8dfda;
-  --input: #d8dfda;
-  --ring: #e86f3d;
-  --sidebar: #14393f;
-  --sidebar-foreground: #f4fbf8;
-  --sidebar-muted: #a8bbb7;
+  --border: #d9dee3;
+  --input: #d9dee3;
+  --ring: #24536b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #17202a;
+  --sidebar-muted: #63717b;
   --radius: 0.5rem;
 }
 
@@ -65,9 +65,7 @@ html {
 body {
   min-height: 100%;
   overflow-x: hidden;
-  background:
-    linear-gradient(180deg, #edf4ef 0%, var(--background) 290px),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
 }
