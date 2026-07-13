@@ -73,7 +73,10 @@ async function main() {
     throw new Error("First name, last name, and work email are required.");
   }
 
-  const temporaryPassword = generateTemporaryPassword();
+  const providedPassword = process.env.ADMIN_PASSWORD;
+  const password = providedPassword || generateTemporaryPassword();
+  const mustChangePassword =
+    process.env.ADMIN_MUST_CHANGE_PASSWORD === "true" || !providedPassword;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const secretKey =
     process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -91,7 +94,7 @@ async function main() {
 
   const { data, error } = await supabase.auth.admin.createUser({
     email: admin.email,
-    password: temporaryPassword,
+    password,
     email_confirm: true,
   });
 
@@ -121,8 +124,10 @@ async function main() {
           lastName: admin.lastName,
           workEmail: admin.email,
           departmentId: management.id,
-          accountStatus: "PASSWORD_RESET_REQUIRED",
-          mustChangePassword: true,
+          accountStatus: mustChangePassword
+            ? "PASSWORD_RESET_REQUIRED"
+            : "ACTIVE",
+          mustChangePassword,
           roles: {
             create: {
               roleId: role.id,
@@ -151,8 +156,12 @@ async function main() {
   }
 
   console.log("System administrator created.");
-  console.log(`Temporary password: ${temporaryPassword}`);
-  console.log("Require the administrator to change this password immediately.");
+  if (providedPassword) {
+    console.log("Password was supplied through ADMIN_PASSWORD and was not printed.");
+  } else {
+    console.log(`Temporary password: ${password}`);
+    console.log("Require the administrator to change this password immediately.");
+  }
 }
 
 main()
