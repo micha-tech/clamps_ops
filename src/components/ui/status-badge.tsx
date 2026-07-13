@@ -7,10 +7,10 @@ type StatusBadgeProps = {
 
 const toneClassName = {
   neutral: "bg-muted text-muted-foreground",
-  success: "bg-[#e6f4ed] text-success",
-  warning: "bg-[#fff4df] text-warning",
+  success: "bg-[#e4f4ec] text-success",
+  warning: "bg-[#fff2dd] text-warning",
   danger: "bg-[#ffeceb] text-destructive",
-  info: "bg-[#e6f3fb] text-accent",
+  info: "bg-[#fce8df] text-accent",
 };
 
 export function StatusBadge({ children, tone = "neutral" }: StatusBadgeProps) {

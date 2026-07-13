@@ -14,10 +14,10 @@ export function PageHeader({
   actions,
 }: PageHeaderProps) {
   return (
-    <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <header className="mb-6 flex flex-col gap-4 border-b border-border/80 pb-5 lg:flex-row lg:items-end lg:justify-between">
       <div>
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
-        <h1 className="mt-2 text-3xl font-bold tracking-normal text-foreground">
+        <h1 className="mt-2 text-3xl font-bold tracking-normal text-foreground md:text-4xl">
           {title}
         </h1>
         {description ? (

@@ -1,4 +1,5 @@
 import { prisma } from "@/server/database/prisma";
+import { type RecordEntryModule } from "@/components/shared/record-entry-panel";
 
 type PageMetric = {
   label: string;
@@ -13,6 +14,7 @@ export type ModulePageConfig = {
   breadcrumbs: { label: string; href?: string }[];
   emptyTitle: string;
   emptyDescription: string;
+  recordEntry?: RecordEntryModule;
   getMetrics: () => Promise<PageMetric[]>;
 };
 
@@ -35,6 +37,7 @@ export const modulePageConfigs = {
     breadcrumbs: [{ label: "Clamps Ops" }, { label: "Sales" }, { label: "Leads" }],
     emptyTitle: "No leads yet",
     emptyDescription: "New sales enquiries will appear here after they are captured.",
+    recordEntry: "leads",
     getMetrics: async () => [
       countMetric("Total leads", await prisma.lead.count(), "All lead records."),
       countMetric("Open leads", await prisma.lead.count({ where: { status: { notIn: ["Converted", "Lost", "Cancelled"] } } }), "Leads still requiring action.", "warning"),
@@ -57,6 +60,7 @@ export const modulePageConfigs = {
     breadcrumbs: [{ label: "Clamps Ops" }, { label: "Sales" }, { label: "Customers" }],
     emptyTitle: "No customers yet",
     emptyDescription: "Customer records will appear here after they are created.",
+    recordEntry: "customers",
     getMetrics: async () => [
       countMetric("Customers", await prisma.customer.count(), "All customer records."),
       countMetric("Contacts", await prisma.customerContact.count(), "Customer contact people."),
@@ -68,6 +72,7 @@ export const modulePageConfigs = {
     breadcrumbs: [{ label: "Clamps Ops" }, { label: "Sales" }, { label: "Quotations" }],
     emptyTitle: "No quotations yet",
     emptyDescription: "Draft and issued quotations will appear here.",
+    recordEntry: "quotations",
     getMetrics: async () => [
       countMetric("Quotations", await prisma.quotation.count(), "All quotation records."),
       countMetric("Awaiting approval", await prisma.quotation.count({ where: { status: "Submitted" } }), "Submitted quotations.", "warning"),
@@ -189,6 +194,7 @@ export const modulePageConfigs = {
     breadcrumbs: [{ label: "Clamps Ops" }, { label: "Finance" }, { label: "Invoices" }],
     emptyTitle: "No invoices yet",
     emptyDescription: "Customer invoices will appear here.",
+    recordEntry: "invoices",
     getMetrics: async () => [
       countMetric("Invoices", await prisma.invoice.count(), "All invoice records."),
       countMetric("Open invoices", await prisma.invoice.count({ where: { status: { notIn: ["Paid", "Cancelled"] } } }), "Invoices not fully closed.", "warning"),
@@ -280,6 +286,7 @@ export const modulePageConfigs = {
     breadcrumbs: [{ label: "Clamps Ops" }, { label: "Employees" }],
     emptyTitle: "No employee records beyond configured accounts",
     emptyDescription: "Employee records created by administrators will appear here.",
+    recordEntry: "employees",
     getMetrics: async () => [
       countMetric("Employees", await prisma.employee.count(), "All employee records."),
       countMetric("Departments", await prisma.department.count(), "Configured departments."),
@@ -304,6 +311,7 @@ export const modulePageConfigs = {
     breadcrumbs: [{ label: "Clamps Ops" }, { label: "Administration" }],
     emptyTitle: "Administration is ready",
     emptyDescription: "Configuration records are present. Management screens will be added as workflows are completed.",
+    recordEntry: "administration",
     getMetrics: async () => [
       countMetric("Permissions", await prisma.permission.count(), "Configured permission codes."),
       countMetric("Number sequences", await prisma.numberSequence.count(), "Configured business numbering sequences."),

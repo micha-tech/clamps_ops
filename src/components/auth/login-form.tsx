@@ -52,7 +52,7 @@ export function LoginForm() {
     <form className="mt-8 space-y-5" onSubmit={onSubmit}>
       <label className="block">
         <span className="text-sm font-semibold">Work email</span>
-        <span className="mt-2 flex h-12 items-center gap-3 rounded-lg border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
+        <span className="mt-2 flex h-12 items-center gap-3 rounded-md border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
           <Mail className="h-4 w-4 text-muted-foreground" aria-hidden />
           <input
             autoComplete="email"
@@ -66,7 +66,7 @@ export function LoginForm() {
       </label>
       <label className="block">
         <span className="text-sm font-semibold">Password</span>
-        <span className="mt-2 flex h-12 items-center gap-3 rounded-lg border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
+        <span className="mt-2 flex h-12 items-center gap-3 rounded-md border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
           <LockKeyhole className="h-4 w-4 text-muted-foreground" aria-hidden />
           <input
             autoComplete="current-password"
@@ -77,7 +77,7 @@ export function LoginForm() {
           />
         </span>
       </label>
-      <Button className="h-12 w-full rounded-lg text-base" disabled={pending} type="submit">
+      <Button className="h-12 w-full text-base" disabled={pending} type="submit">
         {pending ? (
           <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />
         ) : (

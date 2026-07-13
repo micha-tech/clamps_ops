@@ -5,14 +5,14 @@ import { SearchInput } from "@/components/shared/search-input";
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur lg:px-6">
+    <header className="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b bg-card/90 px-4 shadow-sm shadow-slate-200/40 backdrop-blur lg:px-6">
       <MobileNav />
       <div className="hidden min-w-0 flex-1 md:block">
         <SearchInput placeholder="Search customers, quotations, projects, invoices..." />
       </div>
       <div className="ml-auto flex items-center gap-2">
         <NotificationPanel />
-        <div className="flex items-center gap-3 rounded-md border bg-card px-2 py-1.5">
+        <div className="flex items-center gap-3 rounded-md border bg-background/80 px-2 py-1.5 shadow-sm shadow-slate-200/30">
           <Image
             alt=""
             className="h-[30px] w-[30px] rounded-full"

@@ -29,7 +29,7 @@ export function NotificationPanel() {
         ) : null}
       </Button>
       {open ? (
-        <section className="absolute right-0 top-12 z-30 w-[min(92vw,390px)] rounded-md border bg-popover p-3 shadow-xl">
+        <section className="absolute right-0 top-12 z-30 w-[min(92vw,390px)] rounded-md border bg-popover p-3 shadow-xl shadow-slate-300/40">
           <div className="flex items-center justify-between gap-4 border-b pb-3">
             <div>
               <h2 className="text-sm font-semibold">Notifications</h2>

@@ -14,9 +14,11 @@ type ModuleOverviewProps = {
   }[];
   emptyTitle: string;
   emptyDescription: string;
+  children?: React.ReactNode;
 };
 
 export function ModuleOverview({
+  children,
   title,
   description,
   breadcrumbs,
@@ -42,12 +44,14 @@ export function ModuleOverview({
           />
         ))}
       </section>
-      <section className="mt-6">
-        <EmptyState
-          description={emptyDescription}
-          title={emptyTitle}
-        />
-      </section>
+      {children ?? (
+        <section className="mt-6">
+          <EmptyState
+            description={emptyDescription}
+            title={emptyTitle}
+          />
+        </section>
+      )}
     </>
   );
 }

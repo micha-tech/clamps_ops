@@ -3,7 +3,19 @@ import { modulePageConfigs } from "@/modules/module-pages/config";
 
 export const dynamic = "force-dynamic";
 
-export default function Page() {
-  return <ModulePage config={modulePageConfigs.customers} />;
+type PageProps = {
+  searchParams?: Promise<{
+    created?: string | string[];
+    error?: string | string[];
+  }>;
+};
+
+export default async function Page({ searchParams }: PageProps) {
+  return (
+    <ModulePage
+      config={modulePageConfigs.customers}
+      searchParams={await searchParams}
+    />
+  );
 }
 

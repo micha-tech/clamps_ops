@@ -7,7 +7,7 @@ export function SearchInput({ className, ...props }: SearchInputProps) {
   return (
     <label
       className={cn(
-        "flex h-10 items-center gap-2 rounded-md border bg-card px-3 text-muted-foreground",
+        "flex h-10 items-center gap-2 rounded-md border bg-card/90 px-3 text-muted-foreground shadow-sm shadow-slate-200/40",
         className,
       )}
     >

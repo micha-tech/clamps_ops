@@ -94,18 +94,26 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <section className="overflow-hidden rounded-lg border bg-card shadow-sm shadow-slate-200/60">
-        <div className="grid gap-0 lg:grid-cols-[1fr_340px]">
+      <section className="relative overflow-hidden rounded-md border bg-sidebar text-sidebar-foreground shadow-xl shadow-[#14393f]/10">
+        <Image
+          alt=""
+          className="absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-20 lg:block"
+          fill
+          sizes="50vw"
+          src="/engineering-leadership-team-wide.png"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,57,63,0.98)_0%,rgba(20,57,63,0.86)_58%,rgba(20,57,63,0.38)_100%)]" />
+        <div className="relative grid gap-0 lg:grid-cols-[1fr_340px]">
           <div className="p-6 md:p-8">
             <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-muted-foreground">
-              <span>Clamps Ops</span>
+              <span className="text-sidebar-muted">Clamps Ops</span>
               <ArrowRight className="h-4 w-4" aria-hidden />
-              <span>Dashboard</span>
+              <span className="text-sidebar-muted">Dashboard</span>
             </div>
 
             <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-start">
               <Image
-                className="h-16 w-16 shrink-0 rounded-md border bg-white p-2"
+                className="h-16 w-16 shrink-0 rounded-md border border-white/30 bg-white p-2"
                 src="/clamps-logo-mark.png"
                 alt="Clamps Engineering logo mark"
                 width={64}
@@ -114,19 +122,19 @@ export default async function DashboardPage() {
               />
               <div className="max-w-4xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+                  <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-sidebar-muted">
                     <RadioTower className="h-3.5 w-3.5 text-accent" aria-hidden />
                     Live operations view
                   </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+                  <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-sidebar-muted">
                     <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden />
                     Production database
                   </span>
                 </div>
-                <h1 className="mt-4 text-3xl font-bold tracking-normal text-foreground md:text-4xl">
+                <h1 className="mt-4 text-3xl font-bold tracking-normal text-sidebar-foreground md:text-4xl">
                   Executive Dashboard
                 </h1>
-                <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
+                <p className="mt-3 max-w-3xl text-base leading-7 text-sidebar-muted">
                   Daily operating view for sales, projects, procurement,
                   inventory, finance, and employee accountability.
                 </p>
@@ -134,25 +142,25 @@ export default async function DashboardPage() {
             </div>
           </div>
 
-          <aside className="border-t bg-muted/40 p-6 lg:border-l lg:border-t-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <aside className="border-t border-white/10 bg-white/10 p-6 backdrop-blur lg:border-l lg:border-t-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sidebar-muted">
               Snapshot
             </p>
             <dl className="mt-5 grid grid-cols-2 gap-4">
               <div>
-                <dt className="text-xs font-medium text-muted-foreground">
+                <dt className="text-xs font-medium text-sidebar-muted">
                   Active projects
                 </dt>
                 <dd className="mt-2 text-2xl font-bold">{activeProjects}</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-muted-foreground">
+                <dt className="text-xs font-medium text-sidebar-muted">
                   Pending approvals
                 </dt>
                 <dd className="mt-2 text-2xl font-bold">{pendingApprovals}</dd>
               </div>
-              <div className="col-span-2 border-t pt-4">
-                <dt className="text-xs font-medium text-muted-foreground">
+              <div className="col-span-2 border-t border-white/10 pt-4">
+                <dt className="text-xs font-medium text-sidebar-muted">
                   Refreshed
                 </dt>
                 <dd className="mt-2 text-sm font-semibold">
