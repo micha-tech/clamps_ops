@@ -12,23 +12,23 @@ export function AppSidebar({ className }: AppSidebarProps) {
   return (
     <aside
       className={cn(
-        "flex h-full w-72 shrink-0 flex-col bg-sidebar text-sidebar-foreground",
+        "flex h-full w-80 shrink-0 flex-col bg-sidebar text-sidebar-foreground",
         className,
       )}
     >
-      <div className="flex h-20 items-center border-b border-white/10 px-5">
+      <div className="flex min-h-24 items-center border-b border-white/10 px-5 py-4">
         <Link className="flex min-w-0 items-center gap-3" href="/dashboard">
           <Image
-            className="h-10 w-10"
+            className="h-11 w-11 shrink-0"
             src="/clamps-logo-mark.png"
             alt="Clamps Engineering logo mark"
-            width={40}
-            height={40}
+            width={44}
+            height={44}
             priority
           />
           <div className="min-w-0">
-            <p className="truncate text-base font-bold">Clamps Ops</p>
-            <p className="truncate text-xs text-sidebar-muted">
+            <p className="text-base font-bold leading-5">Clamps Ops</p>
+            <p className="mt-1 max-w-52 text-xs leading-5 text-sidebar-muted">
               Internal Business Operations Platform
             </p>
           </div>

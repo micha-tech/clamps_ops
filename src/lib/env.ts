@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const appEnvSchema = z.enum(["development", "preview", "production", "test"]);
+const emailProviderSchema = z.enum(["disabled", "smtp", "resend", "sendgrid"]);
 
 const publicEnvSchema = z.object({
   NEXT_PUBLIC_APP_NAME: z.string().default("Clamps Ops"),
@@ -24,6 +25,17 @@ const serverEnvSchema = publicEnvSchema.extend({
   APP_ENCRYPTION_KEY: z.string().optional().or(z.literal("")),
   CRON_SECRET: z.string().optional().or(z.literal("")),
   PDF_SIGNING_SECRET: z.string().optional().or(z.literal("")),
+  EMAIL_PROVIDER: emailProviderSchema.default("disabled"),
+  EMAIL_FROM_EMAIL: z.string().email().optional().or(z.literal("")),
+  EMAIL_FROM_NAME: z.string().optional().or(z.literal("")),
+  EMAIL_REPLY_TO: z.string().email().optional().or(z.literal("")),
+  SMTP_HOST: z.string().optional().or(z.literal("")),
+  SMTP_PORT: z.coerce.number().int().positive().optional(),
+  SMTP_SECURE: z.coerce.boolean().optional(),
+  SMTP_USER: z.string().optional().or(z.literal("")),
+  SMTP_PASSWORD: z.string().optional().or(z.literal("")),
+  RESEND_API_KEY: z.string().optional().or(z.literal("")),
+  SENDGRID_API_KEY: z.string().optional().or(z.literal("")),
   GOOGLE_CLIENT_ID: z.string().optional().or(z.literal("")),
   GOOGLE_CLIENT_SECRET: z.string().optional().or(z.literal("")),
   GOOGLE_REDIRECT_URI: z.string().url().optional().or(z.literal("")),

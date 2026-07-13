@@ -28,6 +28,7 @@ export type PermissionCode =
   | "reports.executive"
   | "reports.finance"
   | "administration.manage"
+  | "integrations.manage"
   | "audit.view";
 
 export type PermissionScope = "own" | "assigned" | "department" | "project" | "all";

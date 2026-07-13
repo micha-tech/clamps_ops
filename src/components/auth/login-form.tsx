@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { LockKeyhole } from "lucide-react";
+import { LoaderCircle, LockKeyhole, Mail } from "lucide-react";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 
@@ -49,30 +49,40 @@ export function LoginForm() {
   }
 
   return (
-    <form className="mt-7 space-y-4" onSubmit={onSubmit}>
+    <form className="mt-8 space-y-5" onSubmit={onSubmit}>
       <label className="block">
-        <span className="text-sm font-medium">Work email</span>
-        <input
-          autoComplete="email"
-          className="mt-2 h-11 w-full rounded-md border bg-background px-3 text-sm outline-none focus:border-ring"
-          name="email"
-          placeholder="name@clampsengineering.com"
-          required
-          type="email"
-        />
+        <span className="text-sm font-semibold">Work email</span>
+        <span className="mt-2 flex h-12 items-center gap-3 rounded-lg border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
+          <Mail className="h-4 w-4 text-muted-foreground" aria-hidden />
+          <input
+            autoComplete="email"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            name="email"
+            placeholder="name@clampsengineering.com"
+            required
+            type="email"
+          />
+        </span>
       </label>
       <label className="block">
-        <span className="text-sm font-medium">Password</span>
-        <input
-          autoComplete="current-password"
-          className="mt-2 h-11 w-full rounded-md border bg-background px-3 text-sm outline-none focus:border-ring"
-          name="password"
-          required
-          type="password"
-        />
+        <span className="text-sm font-semibold">Password</span>
+        <span className="mt-2 flex h-12 items-center gap-3 rounded-lg border bg-background px-3 transition-colors focus-within:border-ring focus-within:bg-card">
+          <LockKeyhole className="h-4 w-4 text-muted-foreground" aria-hidden />
+          <input
+            autoComplete="current-password"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+            name="password"
+            required
+            type="password"
+          />
+        </span>
       </label>
-      <Button className="w-full" disabled={pending} type="submit">
-        <LockKeyhole className="h-4 w-4" aria-hidden />
+      <Button className="h-12 w-full rounded-lg text-base" disabled={pending} type="submit">
+        {pending ? (
+          <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />
+        ) : (
+          <LockKeyhole className="h-4 w-4" aria-hidden />
+        )}
         {pending ? "Signing in..." : "Sign in"}
       </Button>
     </form>

@@ -7,6 +7,7 @@ import {
   FileText,
   HandCoins,
   LayoutDashboard,
+  Mail,
   Package,
   Settings,
   ShoppingCart,
@@ -98,9 +99,12 @@ export const mainNavigation: NavigationGroup[] = [
   },
   {
     title: "Administration",
-    href: "/administration",
     icon: Settings,
     permission: "administration.manage",
+    items: [
+      { title: "Overview", href: "/administration", permission: "administration.manage" },
+      { title: "Email Center", href: "/administration/email", permission: "integrations.manage" },
+    ],
   },
 ];
 
@@ -109,6 +113,7 @@ export const moduleIcons = {
   documents: FileText,
   inventory: Package,
   logistics: Truck,
+  mail: Mail,
   tasks: ClipboardList,
   sales: ShoppingCart,
 };

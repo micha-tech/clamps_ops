@@ -1151,17 +1151,26 @@ model EmailMessageRecord {
   id              String                  @id @default(cuid())
   emailConnectionId String?
   providerMessageId String?
+  provider        String                  @default("platform")
   subject         String
   sender          String
   recipients      Json
   cc              Json?
+  bodyText        String?
+  bodyHtml        String?
   status          String                  @default("Pending")
+  errorMessage    String?
   relatedRecordType String?
   relatedRecordId String?
+  sentById        String?
   sentAt          DateTime?
   emailConnection EmailConnection?        @relation(fields: [emailConnectionId], references: [id], onDelete: SetNull)
   attachments     EmailAttachmentRecord[]
   createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+
+  @@index([status, createdAt])
+  @@index([relatedRecordType, relatedRecordId])
 }
 
 model EmailAttachmentRecord {

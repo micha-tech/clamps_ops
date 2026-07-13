@@ -1,6 +1,12 @@
-import { ClipboardCheck, PackageCheck } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowRight,
+  ClipboardCheck,
+  PackageCheck,
+  RadioTower,
+  ShieldCheck,
+} from "lucide-react";
 import { EmptyState } from "@/components/feedback/empty-state";
-import { PageHeader } from "@/components/layout/page-header";
 import { MetricCard } from "@/components/shared/metric-card";
 import { prisma } from "@/server/database/prisma";
 
@@ -25,6 +31,14 @@ function formatCurrency(value: unknown) {
     maximumFractionDigits: 0,
     style: "currency",
   }).format(Number.isFinite(amount) ? amount : 0);
+}
+
+function formatDate(value: Date) {
+  return new Intl.DateTimeFormat("en-NG", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(value);
 }
 
 export default async function DashboardPage() {
@@ -80,13 +94,77 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader
-        breadcrumbs={[{ label: "Clamps Ops" }, { label: "Dashboard" }]}
-        description="Daily operating view for sales, projects, procurement, inventory, finance, and employee accountability."
-        title="Executive Dashboard"
-      />
+      <section className="overflow-hidden rounded-lg border bg-card shadow-sm shadow-slate-200/60">
+        <div className="grid gap-0 lg:grid-cols-[1fr_340px]">
+          <div className="p-6 md:p-8">
+            <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-muted-foreground">
+              <span>Clamps Ops</span>
+              <ArrowRight className="h-4 w-4" aria-hidden />
+              <span>Dashboard</span>
+            </div>
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-start">
+              <Image
+                className="h-16 w-16 shrink-0 rounded-md border bg-white p-2"
+                src="/clamps-logo-mark.png"
+                alt="Clamps Engineering logo mark"
+                width={64}
+                height={64}
+                priority
+              />
+              <div className="max-w-4xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+                    <RadioTower className="h-3.5 w-3.5 text-accent" aria-hidden />
+                    Live operations view
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+                    <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden />
+                    Production database
+                  </span>
+                </div>
+                <h1 className="mt-4 text-3xl font-bold tracking-normal text-foreground md:text-4xl">
+                  Executive Dashboard
+                </h1>
+                <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
+                  Daily operating view for sales, projects, procurement,
+                  inventory, finance, and employee accountability.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside className="border-t bg-muted/40 p-6 lg:border-l lg:border-t-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              Snapshot
+            </p>
+            <dl className="mt-5 grid grid-cols-2 gap-4">
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">
+                  Active projects
+                </dt>
+                <dd className="mt-2 text-2xl font-bold">{activeProjects}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">
+                  Pending approvals
+                </dt>
+                <dd className="mt-2 text-2xl font-bold">{pendingApprovals}</dd>
+              </div>
+              <div className="col-span-2 border-t pt-4">
+                <dt className="text-xs font-medium text-muted-foreground">
+                  Refreshed
+                </dt>
+                <dd className="mt-2 text-sm font-semibold">
+                  {formatDate(new Date())}
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           detail="Open opportunities currently in the database."
           label="Pipeline value"
@@ -112,55 +190,72 @@ export default async function DashboardPage() {
         />
       </section>
 
-      <section className="mt-6 grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
-        <article className="rounded-md border bg-card p-5 shadow-sm">
+      <section className="mt-6 grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
+        <article className="rounded-lg border bg-card p-5 shadow-sm shadow-slate-200/60">
           <div>
             <h2 className="text-xl font-semibold">Operating Workflow</h2>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               Major records stay connected from first contact through support.
             </p>
           </div>
-          <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {workflow.map((item, index) => (
-              <li className="rounded-md border bg-background p-4" key={item}>
-                <span className="text-xs font-semibold text-muted-foreground">
-                  Step {index + 1}
+              <li
+                className="min-h-28 rounded-lg border bg-background p-4"
+                key={item}
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/10 text-sm font-bold text-accent">
+                  {index + 1}
                 </span>
-                <p className="mt-2 text-sm font-semibold">{item}</p>
+                <p className="mt-4 text-sm font-semibold">{item}</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  Step {index + 1}
+                </p>
               </li>
             ))}
           </ol>
         </article>
 
-        <article className="rounded-md border bg-card p-5 shadow-sm">
-          <div className="flex items-start gap-3">
-            <ClipboardCheck className="mt-1 h-5 w-5 text-accent" aria-hidden />
-            <div>
-              <h2 className="text-xl font-semibold">Work Requiring Action</h2>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                Open tasks from the live database.
-              </p>
+        <article className="rounded-lg border bg-card p-5 shadow-sm shadow-slate-200/60">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-accent/10">
+                <ClipboardCheck className="h-5 w-5 text-accent" aria-hidden />
+              </span>
+              <div>
+                <h2 className="text-xl font-semibold">Work Requiring Action</h2>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  Open tasks from the live database.
+                </p>
+              </div>
             </div>
+            <span className="rounded-full border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+              {dueTasks.length}
+            </span>
           </div>
           <div className="mt-5 space-y-3">
             {dueTasks.length === 0 ? (
-              <EmptyState
-                description="No open tasks have been created yet."
-                title="No work items"
-              />
+              <div className="rounded-lg bg-muted/30 p-5">
+                <EmptyState
+                  description="No open tasks have been created yet."
+                  title="No work items"
+                />
+              </div>
             ) : (
               dueTasks.map((task) => (
-                <div className="rounded-md border bg-background p-4" key={task.title}>
+                <div className="rounded-lg border bg-background p-4" key={task.title}>
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-sm font-semibold leading-6">
                       {task.title}
                     </h3>
-                    <span className="text-xs font-medium text-muted-foreground">
+                    <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
                       {task.priority}
                     </span>
                   </div>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    {task.dueDate ? task.dueDate.toLocaleDateString("en-NG") : "No due date"}
+                    {task.dueDate
+                      ? task.dueDate.toLocaleDateString("en-NG")
+                      : "No due date"}
                   </p>
                 </div>
               ))
@@ -170,22 +265,34 @@ export default async function DashboardPage() {
       </section>
 
       <section className="mt-6 grid gap-6 lg:grid-cols-3">
-        <article className="rounded-md border bg-card p-5 shadow-sm lg:col-span-2">
-          <h2 className="text-xl font-semibold">Recent Activity</h2>
+        <article className="rounded-lg border bg-card p-5 shadow-sm shadow-slate-200/60 lg:col-span-2">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h2 className="text-xl font-semibold">Recent Activity</h2>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                Audit events from real user and system activity.
+              </p>
+            </div>
+            <span className="rounded-full border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+              {recentActivity.length}
+            </span>
+          </div>
           <div className="mt-5">
             {recentActivity.length === 0 ? (
-              <EmptyState
-                description="Audit events will appear here after real activity is recorded."
-                title="No activity yet"
-              />
+              <div className="rounded-lg bg-muted/30 p-5">
+                <EmptyState
+                  description="Audit events will appear here after real activity is recorded."
+                  title="No activity yet"
+                />
+              </div>
             ) : (
               <div className="space-y-4">
                 {recentActivity.map((activity) => (
                   <div
-                    className="flex gap-3"
+                    className="flex gap-3 rounded-lg border bg-background p-4"
                     key={`${activity.module}-${activity.recordType}-${activity.action}`}
                   >
-                    <span className="mt-1 h-2.5 w-2.5 rounded-full bg-accent" />
+                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
                     <p className="text-sm leading-6 text-muted-foreground">
                       {activity.action} in {activity.module}: {activity.recordType}
                     </p>
@@ -195,9 +302,11 @@ export default async function DashboardPage() {
             )}
           </div>
         </article>
-        <article className="rounded-md border bg-card p-5 shadow-sm">
+        <article className="rounded-lg border bg-card p-5 shadow-sm shadow-slate-200/60">
           <div className="flex items-start gap-3">
-            <PackageCheck className="mt-1 h-5 w-5 text-success" aria-hidden />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-success/10">
+              <PackageCheck className="h-5 w-5 text-success" aria-hidden />
+            </span>
             <div>
               <h2 className="text-xl font-semibold">Inventory Health</h2>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
@@ -206,6 +315,12 @@ export default async function DashboardPage() {
                   : `${lowStockItems} inventory item${lowStockItems === 1 ? "" : "s"} at or below reorder level.`}
               </p>
             </div>
+          </div>
+          <div className="mt-6 border-t pt-5">
+            <p className="text-sm font-semibold text-muted-foreground">
+              Items below reorder level
+            </p>
+            <p className="mt-3 text-3xl font-bold leading-tight">{lowStockItems}</p>
           </div>
         </article>
       </section>
