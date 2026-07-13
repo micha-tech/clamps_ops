@@ -38,7 +38,7 @@ const serverEnvSchema = publicEnvSchema.extend({
 export type PublicEnv = z.infer<typeof publicEnvSchema>;
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
-const productionRequiredKeys = [
+const deployedRequiredKeys = [
   "NEXT_PUBLIC_SUPABASE_URL",
   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
   "SUPABASE_SECRET_KEY",
@@ -56,11 +56,11 @@ export function validatePublicEnv(env = process.env): PublicEnv {
 export function validateServerEnv(env = process.env): ServerEnv {
   const parsed = serverEnvSchema.parse(env);
 
-  if (parsed.APP_ENV === "production") {
-    const missing = productionRequiredKeys.filter((key) => !parsed[key]);
+  if (parsed.APP_ENV === "production" || parsed.APP_ENV === "preview") {
+    const missing = deployedRequiredKeys.filter((key) => !parsed[key]);
     if (missing.length > 0) {
       throw new Error(
-        `Missing production environment variables: ${missing.join(", ")}`,
+        `Missing ${parsed.APP_ENV} environment variables: ${missing.join(", ")}`,
       );
     }
   }
