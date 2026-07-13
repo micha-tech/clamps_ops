@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: clamps_ops
+      POSTGRES_USER: clamps_ops
+      POSTGRES_PASSWORD: clamps_ops_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - clamps_ops_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clamps_ops -d clamps_ops"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      NEXT_PUBLIC_APP_NAME: Clamps Ops
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: local-dev-publishable-key
+      SUPABASE_SECRET_KEY: local-dev-secret-key
+      DATABASE_URL: postgresql://clamps_ops:clamps_ops_password@db:5432/clamps_ops?schema=public
+      DIRECT_DATABASE_URL: postgresql://clamps_ops:clamps_ops_password@db:5432/clamps_ops?schema=public
+      SHADOW_DATABASE_URL: postgresql://clamps_ops:clamps_ops_password@db:5432/clamps_ops_shadow?schema=public
+      APP_ENCRYPTION_KEY: local-development-key-replace-before-production
+      PDF_SIGNING_SECRET: local-development-pdf-secret
+    ports:
+      - "3000:3000"
+
+volumes:
+  clamps_ops_postgres:
