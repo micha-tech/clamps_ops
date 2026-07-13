@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Building2, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
+import { LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
 import { LoginForm } from "@/components/auth/login-form";
 
 export default function LoginPage() {
@@ -20,7 +20,7 @@ export default function LoginPage() {
         className="absolute inset-0 bg-white/20 lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.16)_50%,rgba(255,255,255,0.4)_100%)]"
       />
 
-      <div className="absolute right-0 top-0 z-20 flex min-h-20 w-64 items-center justify-center rounded-bl-2xl border-b border-l border-slate-200/80 bg-white px-5 py-3 shadow-lg shadow-slate-900/10 sm:w-72">
+      <div className="absolute left-1/2 top-0 z-20 flex min-h-20 w-64 -translate-x-1/2 items-center justify-center rounded-b-2xl border-x border-b border-slate-200/80 bg-white px-5 py-3 shadow-lg shadow-slate-900/10 sm:left-auto sm:right-0 sm:w-72 sm:translate-x-0 sm:rounded-bl-2xl sm:rounded-br-none sm:border-l sm:border-r-0">
         <Image
           alt="Clamps Engineering Solutions Limited"
           className="h-auto w-full object-contain"
@@ -31,7 +31,7 @@ export default function LoginPage() {
         />
       </div>
 
-      <section className="relative mx-auto grid min-h-screen w-full max-w-7xl content-center gap-10 px-5 pb-8 pt-28 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(400px,0.68fr)] lg:gap-20 lg:px-12 lg:py-28">
+      <section className="relative mx-auto grid min-h-screen w-full max-w-7xl content-center gap-10 px-5 py-28 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(400px,0.68fr)] lg:gap-20 lg:px-12">
         <div className="hidden items-end lg:flex">
           <div className="max-w-lg rounded-[1.75rem] border border-white/20 bg-[#173b49]/95 p-7 text-white shadow-[0_24px_80px_-28px_rgba(15,39,48,0.72)] backdrop-blur-md xl:p-9">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-sm font-semibold text-white">
@@ -44,26 +44,6 @@ export default function LoginPage() {
             <p className="mt-5 text-sm leading-7 text-white/75 xl:text-base">
               Sales, projects, procurement, employees, finance, and approvals in one private operating system.
             </p>
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#ff9b78]">
-                  <Building2 className="h-[18px] w-[18px]" aria-hidden />
-                </span>
-                <p className="mt-4 text-sm font-bold">Company records</p>
-                <p className="mt-1.5 text-xs leading-5 text-white/65">
-                  Customers, jobs, invoices
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#ff9b78]">
-                  <LockKeyhole className="h-[18px] w-[18px]" aria-hidden />
-                </span>
-                <p className="mt-4 text-sm font-bold">Admin controlled</p>
-                <p className="mt-1.5 text-xs leading-5 text-white/65">
-                  Roles, permissions, approvals
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 
